@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_project_project_form_dashboard" model="ir.ui.view">
+        <field name="name">project.project.form.dashboard</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='description']" position="after">
+                <page name="project_dashboard" string="Project Dashboard">
+                    <group col="2">
+                        <group string="1. Work in Progress (WIP)">
+                            <field name="dashboard_contract_amount"/>
+                            <field name="dashboard_executed_amount"/>
+                            <field name="dashboard_wip_percent" widget="progressbar" options="{'max_value': 100}"/>
+                        </group>
+                        <group string="2. Profitability">
+                            <field name="dashboard_analytic_account_id"/>
+                            <field name="dashboard_actual_cost" string="Total Cost (Analytic)"/>
+                            <field name="dashboard_profitability" widget="progressbar" options="{'max_value': 100}"/>
+                        </group>
+                        <group string="3. To Invoice (Certified IPC)">
+                            <field name="dashboard_ipc_amount"/>
+                            <field name="dashboard_to_invoice_percent" widget="progressbar" options="{'max_value': 100}"/>
+                        </group>
+                        <group string="4. Schedule &amp; Delay">
+                            <field name="dashboard_planned_start"/>
+                            <field name="dashboard_planned_end"/>
+                            <field name="dashboard_schedule_status" widget="badge"/>
+                            <field name="dashboard_schedule_elapsed" widget="progressbar" options="{'max_value': 100}"/>
+                        </group>
+                    </group>
+                    <group string="5. Budget vs Actual (Integrated Budget)" col="2">
+                        <group>
+                            <field name="dashboard_planned_budget"/>
+                            <field name="dashboard_actual_budget"/>
+                        </group>
+                        <group>
+                            <field name="dashboard_budget_percent" widget="progressbar" options="{'max_value': 100}"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_dashboard_list" model="ir.ui.view">
+        <field name="name">project.project.dashboard.list</field>
+        <field name="model">project.project</field>
+        <field name="arch" type="xml">
+            <list string="Project Dashboard">
+                <field name="name"/>
+                <field name="user_id" string="Project Manager"/>
+                <field name="dashboard_contract_amount"/>
+                <field name="dashboard_executed_amount"/>
+                <field name="dashboard_wip_percent" widget="progressbar"/>
+                <field name="dashboard_actual_cost"/>
+                <field name="dashboard_profitability" widget="progressbar"/>
+                <field name="dashboard_planned_budget"/>
+                <field name="dashboard_actual_budget"/>
+                <field name="dashboard_budget_percent" widget="progressbar"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_project_dashboard" model="ir.actions.act_window">
+        <field name="name">Project Dashboard</field>
+        <field name="res_model">project.project</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_project_dashboard_list"/>
+        <field name="context">{'active_test': True}</field>
+    </record>
+    <menuitem id="menu_project_dashboard" name="Project Dashboard"
+              parent="project.menu_main_pm" action="action_project_dashboard" sequence="5"/>
+</odoo>
+
